@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <Version>1.2.0</Version>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <GameDir Condition="'$(GameDir)' == ''">$(STICKFIGHT_GAME_DIR)</GameDir>
+    <Managed>$(GameDir)\StickFight_Data\Managed</Managed>
+    <AssemblySearchPaths>{HintPathFromItem};$(Managed)</AssemblySearchPaths>
+  </PropertyGroup>
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Managed)\Assembly-CSharp.dll') Or !Exists('$(GameDir)\BepInEx\core\BepInEx.dll')" Text="Set GameDir or STICKFIGHT_GAME_DIR to a Stick Fight installation with BepInEx 5." />
+  </Target>
+  <ItemGroup>
+    <Compile Remove="Tests/**/*.cs" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net35" Version="1.0.2" PrivateAssets="all"/>
+    <Reference Include="mscorlib" HintPath="$(Managed)\mscorlib.dll" Private="false"/>
+    <Reference Include="System" HintPath="$(Managed)\System.dll" Private="false"/>
+    <Reference Include="System.Core" HintPath="$(Managed)\System.Core.dll" Private="false"/>
+    <Reference Include="UnityEngine" HintPath="$(Managed)\UnityEngine.dll" Private="false"/>
+    <Reference Include="UnityEngine.UI" HintPath="$(Managed)\UnityEngine.UI.dll" Private="false"/>
+    <Reference Include="Assembly-CSharp" HintPath="$(Managed)\Assembly-CSharp.dll" Private="false"/>
+    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(Managed)\Assembly-CSharp-firstpass.dll" Private="false"/>
+    <Reference Include="BepInEx" HintPath="$(GameDir)\BepInEx\core\BepInEx.dll" Private="false"/>
+    <Reference Include="TextMeshPro-1.0.55.56.0b9" HintPath="$(Managed)\TextMeshPro-1.0.55.56.0b9.dll" Private="false"/>
+    <Reference Include="0Harmony" HintPath="$(GameDir)\BepInEx\core\0Harmony.dll" Private="false"/>
+  </ItemGroup>
+</Project>
