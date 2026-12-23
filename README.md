@@ -42,6 +42,12 @@ dotnet build .\QuickPresets.csproj -c Release
 
 生成文件为 `bin/Release/net35/QuickPresets.dll`。测试使用模拟菜单和临时目录，覆盖预设读写、分享码、选图和掉落设置。
 
-## 权利与依赖
+## 使用许可 / License
 
-© Kruziikloksu。项目自有代码保留所有权利，暂未授予开源许可。发布包供玩家安装使用。运行依赖游戏本体、Unity、BepInEx 5 和加载器提供的 [HarmonyX](https://github.com/BepInEx/HarmonyX)。这些组件与构建用的 .NET Framework 参考程序集均未打包分发。
+© 2026 Kruziikloksu。本项目采用[个人非商业使用许可（中英双语）](LICENSE.md)。允许个人非商业使用、学习和本地修改。可免费转发完整、未改动的官方安装压缩包，须注明插件名、作者和本仓库链接。发布修改版、重新打包或商用须先取得作者明确书面许可。
+
+Personal, non-commercial use, study and local modification are permitted. You may share the complete, unchanged official installation archive for free with the plugin name, author credit and repository link. Modified releases, repackaging and commercial use require prior written permission. See the [full bilingual license](LICENSE.md).
+
+## 依赖
+
+运行依赖游戏本体、Unity、BepInEx 5 和加载器提供的 [HarmonyX](https://github.com/BepInEx/HarmonyX)。这些组件与构建用的 .NET Framework 参考程序集均未打包分发。
